@@ -2,7 +2,7 @@ version: 2.1
 executors:
   it-executor:
     docker:
-      - image: molgenis/maven-jdk17:1.0.0
+      - image: maven:3.9-eclipse-temurin-17
         environment:
           MINIO_ACCESS_KEY: molgenis
           MINIO_SECRET_KEY: molgenis
@@ -26,7 +26,7 @@ executors:
 jobs:
   build:
     docker:
-      - image: molgenis/maven-jdk17:1.0.0
+      - image: maven:3.9-eclipse-temurin-17
     resource_class: large
     steps:
       - checkout
