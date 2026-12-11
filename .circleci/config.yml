@@ -27,6 +27,7 @@ jobs:
   build:
     docker:
       - image: molgenis/maven-jdk17:1.0.0
+    resource_class: large
     steps:
       - checkout
       - restore_cache:
