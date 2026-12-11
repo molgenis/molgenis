@@ -2,7 +2,7 @@ version: 2.1
 executors:
   it-executor:
     docker:
-      - image: molgenis/maven-jdk17:1.0.0
+      - image: maven:3.9-eclipse-temurin-17
         environment:
           MINIO_ACCESS_KEY: molgenis
           MINIO_SECRET_KEY: molgenis
@@ -18,7 +18,7 @@ executors:
           ES_JAVA_OPTS: -Xms512m -Xmx512m
           discovery.type: single-node
           xpack.security.enabled: false
-      - image: minio/minio:RELEASE.2019-03-20T22-38-47Z
+      - image: molgenis/minio:RELEASE.2019-03-20T22-38-47Z
         environment:
           MINIO_ACCESS_KEY: molgenis
           MINIO_SECRET_KEY: molgenis
@@ -26,7 +26,8 @@ executors:
 jobs:
   build:
     docker:
-      - image: molgenis/maven-jdk17:1.0.0
+      - image: maven:3.9-eclipse-temurin-17
+    resource_class: large
     steps:
       - checkout
       - restore_cache:
